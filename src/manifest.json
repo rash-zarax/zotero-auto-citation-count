@@ -1,0 +1,20 @@
+{
+  "manifest_version": 2,
+  "name": "Auto-citation count",
+  "version": "1.0.0",
+  "description": "Adds citation counts for articles and books from Google Scholar, Semantic Scholar and Crossref.",
+  "author": "rash-zarax",
+  "homepage_url": "https://github.com/rash-zarax/zotero-auto-citation-count",
+  "icons": {
+    "48": "icons/logo.svg",
+    "96": "icons/logo.svg"
+  },
+  "applications": {
+    "zotero": {
+      "id": "auto-citation-count@rash-zarax.github.io",
+      "update_url": "https://github.com/rash-zarax/zotero-auto-citation-count/releases/latest/download/updates.json",
+      "strict_min_version": "9.0",
+      "strict_max_version": "10.*"
+    }
+  }
+}

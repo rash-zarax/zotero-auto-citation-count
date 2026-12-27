@@ -1,0 +1,19 @@
+{
+  "addons": {
+    "auto-citation-count@rash-zarax.github.io": {
+      "updates": [
+        {
+          "version": "1.0.0",
+          "update_link": "https://github.com/rash-zarax/zotero-auto-citation-count/releases/download/v1.0.0/auto-citation-count.xpi",
+          "update_hash": "sha256:114ebec37045a56be50eadbec33b37561861291c537e65d86f8b287bbafba293",
+          "applications": {
+            "zotero": {
+              "strict_min_version": "9.0",
+              "strict_max_version": "10.*"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

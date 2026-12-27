@@ -1,0 +1,24 @@
+name: Bug report
+description: Something went wrong or an item got the wrong citation count
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: Include the message shown in the progress window, if there was one.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Item type and identifier
+      placeholder: Journal article, DOI 10.1038/nature14539
+  - type: input
+    attributes:
+      label: Zotero and plugin version
+      placeholder: Zotero 10.0.11, plugin 1.0.0
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Debug output
+      description: Optional. In Zotero, use Help → Debug Output Logging. Remove anything private before posting.

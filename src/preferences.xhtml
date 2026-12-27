@@ -1,0 +1,41 @@
+<linkset>
+	<html:link rel="localization" href="auto-citation-count.ftl"/>
+</linkset>
+<vbox class="main-section" id="auto-citation-count-preferences">
+	<groupbox>
+		<label><html:h2 data-l10n-id="auto-citation-count-new-heading"></html:h2></label>
+		<checkbox id="auto-citation-count-new" data-l10n-id="auto-citation-count-new" native="true"
+			preference="extensions.auto-citation-count.autoNewItems"/>
+	</groupbox>
+	<groupbox>
+		<label><html:h2 data-l10n-id="auto-citation-count-sources-heading"></html:h2></label>
+		<description data-l10n-id="auto-citation-count-sources-description"></description>
+		<checkbox label="Google Scholar" native="true" preference="extensions.auto-citation-count.googleScholar"/>
+		<checkbox label="Semantic Scholar" native="true" preference="extensions.auto-citation-count.semanticScholar"/>
+		<checkbox label="Crossref" native="true" preference="extensions.auto-citation-count.crossref"/>
+		<checkbox data-l10n-id="auto-citation-count-title" native="true" style="margin-top: 12px"
+			preference="extensions.auto-citation-count.titleSearch"/>
+		<description data-l10n-id="auto-citation-count-title-description"></description>
+	</groupbox>
+	<groupbox>
+		<label><html:h2 data-l10n-id="auto-citation-count-robot-heading"></html:h2></label>
+		<checkbox data-l10n-id="auto-citation-count-robot" native="true"
+			preference="extensions.auto-citation-count.showRobotCheck"/>
+		<description data-l10n-id="auto-citation-count-robot-description"></description>
+		<hbox align="center">
+			<html:label for="auto-citation-count-delay" data-l10n-id="auto-citation-count-delay"></html:label>
+			<html:input id="auto-citation-count-delay" type="number" min="1" max="120" style="width: 5em; margin-inline-start: 8px"
+				preference="extensions.auto-citation-count.googleScholarDelay"/>
+		</hbox>
+		<description data-l10n-id="auto-citation-count-delay-description"></description>
+	</groupbox>
+	<groupbox>
+		<label><html:h2>Semantic Scholar</html:h2></label>
+		<hbox align="center">
+			<html:label for="auto-citation-count-key" data-l10n-id="auto-citation-count-key"></html:label>
+			<html:input id="auto-citation-count-key" type="password" autocomplete="off" style="flex: 1; margin-inline-start: 8px"
+				preference="extensions.auto-citation-count.semanticScholarKey"/>
+		</hbox>
+		<description data-l10n-id="auto-citation-count-key-description"></description>
+	</groupbox>
+</vbox>
