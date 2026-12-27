@@ -54,7 +54,7 @@ A window shows the result for each item:
 
 ## Robot checks
 
-Google Scholar often asks for an "I'm not a robot" check, sometimes on the first search. When it does:
+Google Scholar often asks for an "I'm not a robot" check, sometimes on the first search. When it does, or shows anything else instead of results:
 
 1. A window opens with the check.
 2. Answer it. The window closes and the search carries on.

@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Auto-citation count",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Adds citation counts for articles and books from Google Scholar, Semantic Scholar and Crossref.",
   "author": "rash-zarax",
   "homepage_url": "https://github.com/rash-zarax/zotero-auto-citation-count",

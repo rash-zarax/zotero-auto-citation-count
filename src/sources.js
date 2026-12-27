@@ -20,7 +20,8 @@ class SourceError extends Error {
 }
 
 /**
- * Shows a website's "I'm not a robot" page, so that the user can answer it.
+ * Shows a page that stands between a website and its answer, so that the user can deal with it.
+ * That is mostly an "I'm not a robot" check, but it can also be a consent or error page.
  * The answer is kept in cookies that Zotero's own requests use as well.
  */
 var RobotCheck = {
@@ -54,7 +55,7 @@ var RobotCheck = {
       this.window = null;
       if (!win.closed) win.close();
     }
-    throw new SourceError(`${sourceName} skipped because its robot check was closed`, true);
+    throw new SourceError(`${sourceName} skipped because its window was closed`, true);
   },
 
   cancel() {
@@ -98,10 +99,22 @@ var Sources = [
         ? [work.title, work.authors[0]].filter(Boolean).join(" ")
         : `"${query.value}"`;
       let url = "https://scholar.google.com/scholar?hl=en&q=" + encodeURIComponent(terms);
-      let isAnswer = html => html.includes("gs_res_ccl") && !RobotCheck.isRobotPage(html);
-      let { text, status } = await request(this, url, { isAnswer });
-      if (!isAnswer(text)) throw new SourceError(`Google Scholar gave an unexpected answer (${status})`);
+      let { text } = await request(this, url, {
+        isAnswer: html => this.isAnswer(html),
+        // Whatever comes instead of results, the user may be able to get past it
+        needsUser: html => !this.isAnswer(html)
+      });
       return this.parse(text);
+    },
+
+    /**
+     * Whether it is a page of results, even if there are none
+     */
+    isAnswer(html) {
+      const CHECK = "#gs_captcha_ccl, #gs_captcha_f, #captcha-form, .g-recaptcha";
+      let doc = new DOMParser().parseFromString(html, "text/html");
+      return !!doc.querySelector("#gs_res_ccl .gs_ri")
+        || (!!doc.querySelector("#gs_res_ccl") && !doc.querySelector(CHECK));
     },
 
     parse(html) {
@@ -192,9 +205,13 @@ var lastRequests = new Map();
 const isJSONPage = html => html.includes("chrome://devtools-jsonview") || /<pre[^>]*>\s*[{[]/.test(html);
 
 /**
+ * @param {Function} [options.isAnswer] - Whether the text of a page shown in a window is the answer
+ * @param {Function} [options.needsUser] - Whether to show the user a window instead of accepting the text
  * @return {Promise<{text: String, status: Number}>}
  */
-async function request(source, url, { headers = {}, isAnswer = isJSONPage } = {}) {
+async function request(source, url, {
+  headers = {}, isAnswer = isJSONPage, needsUser = text => RobotCheck.isRobotPage(text)
+} = {}) {
   const RETRY_DELAYS = [3000, 8000];
   for (let attempt = 0; ; attempt++) {
     let wait = (lastRequests.get(source) || 0) + source.getDelay() - Date.now();
@@ -215,8 +232,10 @@ async function request(source, url, { headers = {}, isAnswer = isJSONPage } = {}
     }
 
     let { status, responseText: text } = xhr;
-    if (RobotCheck.isRobotPage(text)) {
-      if (!getPref("showRobotCheck")) throw new SourceError(`${source.name} asked for a robot check`, true);
+    if (needsUser(text)) {
+      if (!getPref("showRobotCheck")) {
+        throw new SourceError(`${source.name} asked for a robot check or gave an unexpected answer (${status})`, true);
+      }
       let html = await RobotCheck.solve(url, source.name, isAnswer);
       lastRequests.set(source, Date.now());
       if (source.pref == "googleScholar") return { text: html, status: 200 };
